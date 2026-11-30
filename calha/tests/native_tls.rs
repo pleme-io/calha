@@ -8,5 +8,8 @@ fn the_lock_resolves_no_native_openssl() {
         .into_iter()
         .filter(|name| lock.contains(&format!("name = \"{name}\"")))
         .collect();
-    assert!(native.is_empty(), "Cargo.lock resolves {native:?}; TLS must stay on rustls");
+    assert!(
+        native.is_empty(),
+        "Cargo.lock resolves {native:?}; TLS must stay on rustls"
+    );
 }
